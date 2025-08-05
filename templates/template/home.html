@@ -1,0 +1,178 @@
+{% extends 'template/base.html' %}
+
+{% block title %}Dashboard - GameArena{% endblock %}
+
+{% block content %}
+<!-- Dashboard Content -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="bi bi-speedometer2"></i> GameArena Dashboard
+        </h1>
+        <p class="lead text-muted">Welcome to your game management system</p>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-tags fs-2 text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-1">Categories</h5>
+                        <h3 class="text-primary">{{ categories_count }}</h3>
+                        <p class="card-text text-muted">Total categories</p>
+                        <a href="{% url 'ArenaCore:categories_table' %}" class="btn btn-primary btn-sm">
+                            View Categories
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-box fs-2 text-success"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-1">Products</h5>
+                        <h3 class="text-success">{{ products_count }}</h3>
+                        <p class="card-text text-muted">Total products</p>
+                        <a href="{% url 'ArenaCore:products_table' %}" class="btn btn-success btn-sm">
+                            View Products
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-receipt fs-2 text-warning"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="card-title mb-1">Orders</h5>
+                        <h3 class="text-warning">{{ orders_count }}</h3>
+                        <p class="card-text text-muted">Total orders</p>
+                        <a href="{% url 'ArenaCore:orders_table' %}" class="btn btn-warning btn-sm">
+                            View Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-clock-history"></i> Recent Categories
+                </h5>
+            </div>
+            <div class="card-body">
+                {% for category in recent_categories %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ category.name }}</strong>
+                        <span class="badge {% if category.category_status == 'Active' %}bg-success{% else %}bg-secondary{% endif %} ms-2">
+                            {{ category.category_status }}
+                        </span>
+                    </div>
+                    <small class="text-muted">{{ category.created_at|date:"M d" }}</small>
+                </div>
+                {% empty %}
+                <p class="text-muted">No categories found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-box-seam"></i> Recent Products
+                </h5>
+            </div>
+            <div class="card-body">
+                {% for product in recent_products %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ product.name|truncatechars:30 }}</strong>
+                        <span class="badge {% if product.product_status == 'In Stock' %}bg-success{% else %}bg-danger{% endif %} ms-2">
+                            {{ product.product_status }}
+                        </span>
+                    </div>
+                    <small class="text-muted">{{ product.created_at|date:"M d" }}</small>
+                </div>
+                {% empty %}
+                <p class="text-muted">No products found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-lightning"></i> Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Data Management</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <a href="{% url 'ArenaCore:categories_table' %}" class="text-decoration-none">
+                                    <i class="bi bi-tags"></i> Manage Categories
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="{% url 'ArenaCore:products_table' %}" class="text-decoration-none">
+                                    <i class="bi bi-box"></i> Manage Products
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="{% url 'ArenaCore:orders_table' %}" class="text-decoration-none">
+                                    <i class="bi bi-receipt"></i> View Orders
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>System</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <a href="/admin/" class="text-decoration-none">
+                                    <i class="bi bi-gear"></i> Django Admin Panel
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
